@@ -67,10 +67,10 @@ RUN docker-php-ext-install gd intl pdo_mysql zip
 # PIE enables the extension. It needs ext-zip, installed above.  #
 ##################################################################
 # further possible extensions:
+## apcu/apcu: in-memory user cache
 ## gnupg: [requires gnupg libgpgme-dev]
 COPY --from=ghcr.io/php/pie:1.6.2-bin /pie /usr/bin/pie
 
-# apcu: very fast user cache, e.g. for api platform
 # mongodb: MongoDB driver
 # PIE downloads the sources via the GitHub API. Without a token the runner's
 # shared IP quickly hits the rate limit, so CI passes its GITHUB_TOKEN as a
@@ -78,7 +78,6 @@ COPY --from=ghcr.io/php/pie:1.6.2-bin /pie /usr/bin/pie
 # redis: session storage & cache
 RUN --mount=type=secret,id=github_token,env=GITHUB_TOKEN \
     { [ -z "$GITHUB_TOKEN" ] || export COMPOSER_AUTH="{\"github-oauth\":{\"github.com\":\"$GITHUB_TOKEN\"}}"; } \
-    && pie install apcu/apcu:v5.1.28 \
     && pie install mongodb/mongodb-extension:2.5.10 \
     && pie install phpredis/phpredis:6.3.0
 
