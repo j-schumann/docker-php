@@ -49,7 +49,6 @@ RUN --mount=type=secret,id=github_token,env=GITHUB_TOKEN \
     pdo_pgsql \
     zip \
     ; \
-    pie install apcu/apcu:v5.1.28; \
     pie install mongodb/mongodb-extension:2.5.10; \
     pie install phpredis/phpredis:6.3.0; \
     runDeps="$( \
