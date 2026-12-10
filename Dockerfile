@@ -69,7 +69,7 @@ RUN docker-php-ext-install gd intl pdo_mysql zip
 # further possible extensions:
 ## apcu/apcu: in-memory user cache
 ## gnupg: [requires gnupg libgpgme-dev]
-COPY --from=ghcr.io/php/pie:1.6.2-bin /pie /usr/bin/pie
+COPY --from=ghcr.io/php/pie:1.6.3-bin /pie /usr/bin/pie
 
 # mongodb: MongoDB driver
 # PIE downloads the sources via the GitHub API. Without a token the runner's
