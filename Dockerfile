@@ -78,7 +78,7 @@ COPY --from=ghcr.io/php/pie:1.6.4-bin /pie /usr/bin/pie
 # redis: session storage & cache
 RUN --mount=type=secret,id=github_token,env=GITHUB_TOKEN \
     { [ -z "$GITHUB_TOKEN" ] || export COMPOSER_AUTH="{\"github-oauth\":{\"github.com\":\"$GITHUB_TOKEN\"}}"; } \
-    && pie install mongodb/mongodb-extension:2.5.10 \
+    && pie install mongodb/mongodb-extension:2.6.0 \
     && pie install phpredis/phpredis:6.3.0
 
 RUN --mount=type=secret,id=github_token,env=GITHUB_TOKEN \
