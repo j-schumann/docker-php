@@ -49,7 +49,7 @@ RUN --mount=type=secret,id=github_token,env=GITHUB_TOKEN \
     pdo_pgsql \
     zip \
     ; \
-    pie install mongodb/mongodb-extension:2.5.10; \
+    pie install mongodb/mongodb-extension:2.6.0; \
     pie install phpredis/phpredis:6.3.0; \
     runDeps="$( \
       scanelf --needed --nobanner --format '%n#p' --recursive /usr/local/lib/php/extensions \
